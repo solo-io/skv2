@@ -1,0 +1,7 @@
+changelog:
+- type: NON_USER_FACING
+  description: >
+    Add the Renovate config for Go module bumps, and the make target that
+    regenerates code and writes the changelog file on each bump PR.
+  issueLink: https://github.com/solo-io/solo-tools/issues/842
+  resolvesIssue: false

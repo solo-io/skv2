@@ -35,13 +35,13 @@ install-protoc:
 	else \
 		if [ "$(shell uname)" = "Darwin" ]; then \
 			echo "downloading protoc for osx" ;\
-			wget $(PROTOC_URL)-osx-x86_64.zip -O $(DEPSGOBIN)/protoc-${PROTOC_VERSION}.zip ;\
+			curl -fsSL $(PROTOC_URL)-osx-x86_64.zip -o $(DEPSGOBIN)/protoc-${PROTOC_VERSION}.zip ;\
 		elif [ "$(shell uname -m)" = "aarch64" ]; then \
 			echo "downloading protoc for linux aarch64" ;\
-			wget $(PROTOC_URL)-linux-aarch_64.zip -O $(DEPSGOBIN)/protoc-${PROTOC_VERSION}.zip ;\
+			curl -fsSL $(PROTOC_URL)-linux-aarch_64.zip -o $(DEPSGOBIN)/protoc-${PROTOC_VERSION}.zip ;\
 		else \
 			echo "downloading protoc for linux x86-64" ;\
-			wget $(PROTOC_URL)-linux-x86_64.zip -O $(DEPSGOBIN)/protoc-${PROTOC_VERSION}.zip ;\
+			curl -fsSL $(PROTOC_URL)-linux-x86_64.zip -o $(DEPSGOBIN)/protoc-${PROTOC_VERSION}.zip ;\
 		fi ;\
 		unzip $(DEPSGOBIN)/protoc-${PROTOC_VERSION}.zip -d $(DEPSGOBIN)/protoc-${PROTOC_VERSION} ;\
 		mv $(DEPSGOBIN)/protoc-${PROTOC_VERSION}/bin/protoc $(DEPSGOBIN)/protoc ;\
@@ -63,6 +63,15 @@ generated-code: install-tools update-licenses
 	go generate -v ./...
 	$(DEPSGOBIN)/goimports -w .
 	go mod tidy
+
+# Renovate runs this after a bump (renovate.json5; solo-io/solo-tools
+# docs/renovate.md) and commits what it changes. Keep it under 3 minutes:
+# Renovate stops it at 10. Renovate installs the newest Go, whose gofmt and
+# generators can differ from CI's, so run with the version in go.mod.
+.PHONY: renovate-post-upgrade
+renovate-post-upgrade:
+	ci/renovate-changelog.sh
+	GOTOOLCHAIN=go$$(awk '$$1 == "go" { print $$2; exit }' go.mod) $(MAKE) generated-code
 
 generate-changelog:
 	@ci/changelog.sh
