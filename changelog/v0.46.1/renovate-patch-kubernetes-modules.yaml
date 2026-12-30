@@ -1,0 +1,31 @@
+changelog:
+  - type: DEPENDENCY_BUMP
+    dependencyOwner: "k8s.io"
+    dependencyRepo: "api"
+    dependencyTag: "v0.35.12"
+    description: "Bump k8s.io/api to v0.35.12"
+  - type: DEPENDENCY_BUMP
+    dependencyOwner: "k8s.io"
+    dependencyRepo: "apiextensions-apiserver"
+    dependencyTag: "v0.35.12"
+    description: "Bump k8s.io/apiextensions-apiserver to v0.35.12"
+  - type: DEPENDENCY_BUMP
+    dependencyOwner: "k8s.io"
+    dependencyRepo: "apimachinery"
+    dependencyTag: "v0.35.12"
+    description: "Bump k8s.io/apimachinery to v0.35.12"
+  - type: DEPENDENCY_BUMP
+    dependencyOwner: "k8s.io"
+    dependencyRepo: "client-go"
+    dependencyTag: "v0.35.12"
+    description: "Bump k8s.io/client-go to v0.35.12"
+  - type: DEPENDENCY_BUMP
+    dependencyOwner: "k8s.io"
+    dependencyRepo: "code-generator"
+    dependencyTag: "v0.35.12"
+    description: "Bump k8s.io/code-generator to v0.35.12"
+  - type: DEPENDENCY_BUMP
+    dependencyOwner: "sigs.k8s.io"
+    dependencyRepo: "controller-runtime"
+    dependencyTag: "v0.22.5"
+    description: "Bump sigs.k8s.io/controller-runtime to v0.22.5"
