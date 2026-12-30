@@ -36,24 +36,24 @@ Name|Version|License
 [yaml/v2](https://go.yaml.in/yaml/v2)|v2.4.3|Apache License 2.0
 [yaml/v3](https://go.yaml.in/yaml/v3)|v3.0.4|MIT License
 [exp/maps](https://golang.org/x/exp/maps)|v0.0.0-20240719175910-8a7402abbf56|BSD 3-clause "New" or "Revised" License
-[x/net](https://golang.org/x/net)|v0.47.0|BSD 3-clause "New" or "Revised" License
+[x/net](https://golang.org/x/net)|v0.56.0|BSD 3-clause "New" or "Revised" License
 [oauth2/internal](https://golang.org/x/oauth2/internal)|v0.30.0|BSD 3-clause "New" or "Revised" License
-[x/term](https://golang.org/x/term)|v0.37.0|BSD 3-clause "New" or "Revised" License
-[x/text](https://golang.org/x/text)|v0.31.0|BSD 3-clause "New" or "Revised" License
+[x/term](https://golang.org/x/term)|v0.44.0|BSD 3-clause "New" or "Revised" License
+[x/text](https://golang.org/x/text)|v0.39.0|BSD 3-clause "New" or "Revised" License
 [time/rate](https://golang.org/x/time/rate)|v0.9.0|BSD 3-clause "New" or "Revised" License
 [jsonpatch/v2](https://gomodules.xyz/jsonpatch/v2)|v2.4.0|Apache License 2.0
-[google.golang.org/protobuf](https://google.golang.org/protobuf)|v1.36.8|BSD 3-clause "New" or "Revised" License
+[google.golang.org/protobuf](https://google.golang.org/protobuf)|v1.36.12-0.20260120151049-f2248ac996af|BSD 3-clause "New" or "Revised" License
 [evanphx/json-patch.v4](https://gopkg.in/evanphx/json-patch.v4)|v4.13.0|BSD 3-clause "New" or "Revised" License
 [gopkg.in/inf.v0](https://gopkg.in/inf.v0)|v0.9.1|BSD 3-clause "New" or "Revised" License
 [gopkg.in/yaml.v2](https://gopkg.in/yaml.v2)|v2.4.0|Apache License 2.0
 [gopkg.in/yaml.v3](https://gopkg.in/yaml.v3)|v3.0.1|MIT License
-[k8s.io/api](https://k8s.io/api)|v0.35.2|Apache License 2.0
-[k8s.io/apimachinery](https://k8s.io/apimachinery)|v0.35.2|Apache License 2.0
-[k8s.io/client-go](https://k8s.io/client-go)|v0.35.2|Apache License 2.0
+[k8s.io/api](https://k8s.io/api)|v0.35.12|Apache License 2.0
+[k8s.io/apimachinery](https://k8s.io/apimachinery)|v0.35.12|Apache License 2.0
+[k8s.io/client-go](https://k8s.io/client-go)|v0.35.12|Apache License 2.0
 [v2/internal](https://k8s.io/klog/v2/internal)|v2.130.1|Apache License 2.0
 [kube-openapi/pkg](https://k8s.io/kube-openapi/pkg)|v0.0.0-20250910181357-589584f1c912|Apache License 2.0
 [k8s.io/utils](https://k8s.io/utils)|v0.0.0-20251002143259-bc988d571ff4|Apache License 2.0
-[controller-runtime/pkg](https://sigs.k8s.io/controller-runtime/pkg)|v0.22.4|Apache License 2.0
+[controller-runtime/pkg](https://sigs.k8s.io/controller-runtime/pkg)|v0.22.5|Apache License 2.0
 [encoding/json](https://sigs.k8s.io/json/internal/golang/encoding/json)|v0.0.0-20250730193827-2d320260d730|Apache License 2.0
 [randfill/bytesource](https://sigs.k8s.io/randfill/bytesource)|v1.0.0|Apache License 2.0
 [structured-merge-diff/v6](https://sigs.k8s.io/structured-merge-diff/v6)|v6.3.0|Apache License 2.0
