@@ -1,0 +1,98 @@
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  // Bumps the direct Go modules on main. Renovate runs from solo-io/solo-tools
+  // (docs/renovate.md there), which also sets the shared defaults: no PR
+  // limits, semantic commits and majors behind the Dependency Dashboard.
+
+  enabledManagers: ['gomod'],
+  vulnerabilityAlerts: { enabled: false },
+  postUpdateOptions: ['gomodTidy'],
+  labels: ['dependencies'],
+
+  // The go line is the minimum Go version for every importer and is raised by
+  // hand. Skip releases that need a newer one.
+  constraintsFiltering: 'strict',
+
+  // Otherwise a minor waiting for approval hides the available patch.
+  separateMinorPatch: true,
+
+  // On a release, changelog-bot moves the changelog file on every open PR with
+  // two commits of its own. Without this, Renovate would treat the branch as
+  // edited by a person and stop updating it.
+  gitIgnoredAuthors: [
+    'changelog-bot',
+    '52005439+solo-changelog-bot[bot]@users.noreply.github.com',
+  ],
+
+  // Code Gen and changelog-bot are required checks: a bump can change any
+  // generated file (licenses, mocks, chart schemas), and every PR needs one
+  // changelog file, which ci/renovate-changelog.sh writes from the data file.
+  postUpgradeTasks: {
+    commands: ['make renovate-post-upgrade'],
+    installTools: { golang: {}, helm: {} },
+    dataFileTemplate: '{"branch":"{{{branchName}}}","bumps":[{{#each upgrades}}{{#unless @first}},{{/unless}}{"name":"{{{depName}}}","to":"{{#if newVersion}}{{{newVersion}}}{{else}}{{{newValue}}}{{/if}}"}{{/each}}]}',
+    fileFilters: ['**/*'],
+    executionMode: 'branch',
+  },
+
+  packageRules: [
+    {
+      description: 'Go modules: patches, one PR',
+      matchManagers: ['gomod'],
+      matchDepNames: ['!k8s.io/**', '!sigs.k8s.io/**', '!github.com/solo-io/**'],
+      matchUpdateTypes: ['patch'],
+      groupName: 'Go modules (patch)',
+      group: { branchTopic: 'go-modules-patch' },
+    },
+    {
+      // skv2 is a library: each require is a minimum for every importer.
+      description: 'Go modules: minors wait for approval on the Dependency Dashboard',
+      matchManagers: ['gomod'],
+      matchUpdateTypes: ['minor'],
+      dependencyDashboardApproval: true,
+    },
+    {
+      // Renovate can't see which Go version a solo-io release needs, so
+      // constraintsFiltering does not hold these back: go-utils 0.30.1 raises
+      // the go line.
+      description: 'solo-io modules wait for approval, patches included',
+      matchManagers: ['gomod'],
+      matchDepNames: ['github.com/solo-io/**'],
+      dependencyDashboardApproval: true,
+    },
+    {
+      description: 'Kubernetes modules move together',
+      matchManagers: ['gomod'],
+      matchDepNames: ['k8s.io/**', 'sigs.k8s.io/**'],
+      groupName: 'Kubernetes modules',
+    },
+    {
+      // retry-go 4.3.4 panics when it retries on an eris error, as cluster
+      // registration does. 4.7.0 has the fix.
+      description: 'Skip the broken retry-go patch',
+      matchManagers: ['gomod'],
+      matchDepNames: ['github.com/avast/retry-go/v4'],
+      matchCurrentVersion: 'v4.3.3',
+      matchUpdateTypes: ['patch'],
+      enabled: false,
+    },
+    {
+      description: 'Commit pins (pseudo-versions) are moved by hand',
+      matchManagers: ['gomod'],
+      matchUpdateTypes: ['digest'],
+      enabled: false,
+    },
+    {
+      description: 'Replace directives are deliberate pins',
+      matchManagers: ['gomod'],
+      matchDepTypes: ['replace'],
+      enabled: false,
+    },
+    {
+      description: 'The go line is raised by hand',
+      matchManagers: ['gomod'],
+      matchDepTypes: ['golang'],
+      enabled: false,
+    },
+  ],
+}
