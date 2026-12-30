@@ -1,0 +1,61 @@
+changelog:
+  - type: DEPENDENCY_BUMP
+    dependencyOwner: "gertd"
+    dependencyRepo: "go-pluralize"
+    dependencyTag: "v0.1.7"
+    description: "Bump github.com/gertd/go-pluralize to v0.1.7"
+  - type: DEPENDENCY_BUMP
+    dependencyOwner: "go-logr"
+    dependencyRepo: "logr"
+    dependencyTag: "v1.4.4"
+    description: "Bump github.com/go-logr/logr to v1.4.4"
+  - type: DEPENDENCY_BUMP
+    dependencyOwner: "go-test"
+    dependencyRepo: "deep"
+    dependencyTag: "v1.0.9"
+    description: "Bump github.com/go-test/deep to v1.0.9"
+  - type: DEPENDENCY_BUMP
+    dependencyOwner: "google"
+    dependencyRepo: "gnostic-models"
+    dependencyTag: "v0.7.3"
+    description: "Bump github.com/google/gnostic-models to v0.7.3"
+  - type: DEPENDENCY_BUMP
+    dependencyOwner: "grafana"
+    dependencyRepo: "pyroscope-go"
+    dependencyTag: "v0.1.13"
+    description: "Bump github.com/grafana/pyroscope-go/godeltaprof to v0.1.13"
+  - type: DEPENDENCY_BUMP
+    dependencyOwner: "onsi"
+    dependencyRepo: "ginkgo"
+    dependencyTag: "v2.27.5"
+    description: "Bump github.com/onsi/ginkgo/v2 to v2.27.5"
+  - type: DEPENDENCY_BUMP
+    dependencyOwner: "onsi"
+    dependencyRepo: "gomega"
+    dependencyTag: "v1.38.3"
+    description: "Bump github.com/onsi/gomega to v1.38.3"
+  - type: DEPENDENCY_BUMP
+    dependencyOwner: "pborman"
+    dependencyRepo: "uuid"
+    dependencyTag: "v1.2.1"
+    description: "Bump github.com/pborman/uuid to v1.2.1"
+  - type: DEPENDENCY_BUMP
+    dependencyOwner: "sirupsen"
+    dependencyRepo: "logrus"
+    dependencyTag: "v1.9.4"
+    description: "Bump github.com/sirupsen/logrus to v1.9.4"
+  - type: DEPENDENCY_BUMP
+    dependencyOwner: "spf13"
+    dependencyRepo: "pflag"
+    dependencyTag: "v1.0.10"
+    description: "Bump github.com/spf13/pflag to v1.0.10"
+  - type: DEPENDENCY_BUMP
+    dependencyOwner: "go.uber.org"
+    dependencyRepo: "zap"
+    dependencyTag: "v1.27.1"
+    description: "Bump go.uber.org/zap to v1.27.1"
+  - type: DEPENDENCY_BUMP
+    dependencyOwner: "google.golang.org"
+    dependencyRepo: "protobuf"
+    dependencyTag: "v1.36.12"
+    description: "Bump google.golang.org/protobuf to v1.36.12"
